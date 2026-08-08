@@ -1,6 +1,9 @@
 #ifndef EASYFIND_HPP
 #define EASYFIND_HPP
 
+#include <algorithm>
+#include <stdexcept>
+
 template <typename T>
 typename T::iterator easyfind(T& container, int value) {
     // std::find works with the iterators of ANY standard container

@@ -1,23 +1,23 @@
 #ifndef SPAN_TPP
 #define SPAN_TPP
 
+#include <iterator> // Required for std::distance
+#include <stdexcept>
+
 template <typename InputIterator>
 void Span::addNumber( InputIterator begin, InputIterator end )
 {
-	std::vector<int> values;
+    // Calculate how many elements we are trying to add
+    unsigned int distance = std::distance(begin, end);
 
-	for (InputIterator it = begin; it != end; ++it)
-	{
-		values.push_back(*it);
-	}
-	if (this->_numbers.size() + values.size() > this->_maxSize)
-	{
-		throw FullSpanException();
-	}
-	for (std::vector<int>::const_iterator it = values.begin(); it != values.end(); ++it)
-	{
-		this->_numbers.push_back(*it);
-	}
+    // Check if adding them would exceed the maximum size
+    if (this->_numbers.size() + distance > this->_maxSize)
+    {
+        throw FullSpanException();
+    }
+
+    // Use the highly optimized STL insert method to append the range directly
+    this->_numbers.insert(this->_numbers.end(), begin, end);
 }
 
 #endif
