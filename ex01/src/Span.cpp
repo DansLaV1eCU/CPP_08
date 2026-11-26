@@ -38,7 +38,7 @@ void Span::addNumber( int number )
 	this->_numbers.push_back(number);
 }
 
-int Span::shortestSpan( void ) const
+unsigned int Span::shortestSpan( void ) const
 {
 	if (this->_numbers.size() < 2)
 	{
@@ -48,10 +48,10 @@ int Span::shortestSpan( void ) const
 	std::vector<int> sorted(this->_numbers);
 	std::sort(sorted.begin(), sorted.end());
 
-	int shortest = sorted[1] - sorted[0];
+	unsigned int shortest = static_cast<unsigned int>(static_cast<long>(sorted[1]) - static_cast<long>(sorted[0]));
 	for (std::vector<int>::size_type i = 2; i < sorted.size(); ++i)
 	{
-		int diff = sorted[i] - sorted[i - 1];
+		unsigned int diff = static_cast<unsigned int>(static_cast<long>(sorted[i]) - static_cast<long>(sorted[i - 1]));
 		if (diff < shortest)
 		{
 			shortest = diff;
@@ -60,27 +60,17 @@ int Span::shortestSpan( void ) const
 	return shortest;
 }
 
-int Span::longestSpan( void ) const
+unsigned int Span::longestSpan( void ) const
 {
 	if (this->_numbers.size() < 2)
 	{
 		throw NoSpanException();
 	}
 
-	std::vector<int>::const_iterator minIt = this->_numbers.begin();
-	std::vector<int>::const_iterator maxIt = this->_numbers.begin();
-	for (std::vector<int>::const_iterator it = this->_numbers.begin(); it != this->_numbers.end(); ++it)
-	{
-		if (*it < *minIt)
-		{
-			minIt = it;
-		}
-		if (*it > *maxIt)
-		{
-			maxIt = it;
-		}
-	}
-	return *maxIt - *minIt;
+	int minVal = *std::min_element(this->_numbers.begin(), this->_numbers.end());
+	int maxVal = *std::max_element(this->_numbers.begin(), this->_numbers.end());
+
+	return (static_cast<unsigned int>(static_cast<long>(maxVal) - static_cast<long>(minVal)));
 }
 
 const char* Span::FullSpanException::what( void ) const throw()

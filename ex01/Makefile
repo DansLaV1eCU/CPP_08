@@ -1,20 +1,23 @@
-NAME		:= ex01
-CXX		:= c++
-CXXFLAGS	:= -Wall -Wextra -Werror -std=c++98
+NAME        := ex01
+CXX         := c++
+CXXFLAGS    := -Wall -Wextra -Werror -std=c++98
 
-SRC_DIR		:= src
-INCLUDE_DIR	:= include
-OBJ_DIR		:= obj
-SRCS		:= main.cpp $(wildcard $(SRC_DIR)/*.cpp)
-OBJS		:= $(SRCS:%.cpp=$(OBJ_DIR)/%.o)
+SRC_DIR     := src
+INCLUDE_DIR := include
+
+SRC         := $(SRC_DIR)/main.cpp \
+			   $(SRC_DIR)/Span.cpp
+
+OBJ_DIR     := obj
+OBJ         := $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+$(NAME): $(OBJ)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-$(OBJ_DIR)/%.o: %.cpp
-	@mkdir -p $(dir $@)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(INCLUDE_DIR)/Span.hpp $(INCLUDE_DIR)/Span.tpp
+	@mkdir -p $(OBJ_DIR)
 	$(CXX) $(CXXFLAGS) -I $(INCLUDE_DIR) -c $< -o $@
 
 clean:

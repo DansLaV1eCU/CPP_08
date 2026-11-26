@@ -3,7 +3,7 @@
 
 #include "Span.hpp"
 
-static void printResult( const char* label, int value )
+static void printResult( const char* label, unsigned int value )
 {
 	std::cout << label << value << std::endl;
 }

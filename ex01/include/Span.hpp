@@ -16,8 +16,8 @@ public:
 	void addNumber( int number );
 	template <typename InputIterator>
 	void addNumber( InputIterator begin, InputIterator end );
-	int shortestSpan( void ) const;
-	int longestSpan( void ) const;
+	unsigned int shortestSpan( void ) const;
+	unsigned int longestSpan( void ) const;
 
 	class FullSpanException : public std::exception
 	{
